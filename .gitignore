@@ -1,0 +1,11 @@
+/.env
+/.env.*
+/vendor/
+/node_modules/
+/storage/logs/
+/logs/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
