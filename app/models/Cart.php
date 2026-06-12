@@ -6,7 +6,7 @@ class Cart
         return $_SESSION['cart'] ?? [];
     }
 
-    public static function add(array $product, int $quantity, string $size, string $sugar, string $toppings, float $unitPrice): void
+    public static function add(array $product, int $quantity, string $size, string $sugar, string $toppings, float $unitPrice, string $optionLabel = 'Lượng đường'): void
     {
         $key = $product['id'] . '|' . $size . '|' . $sugar . '|' . $toppings;
         $_SESSION['cart'][$key] ??= [
@@ -15,6 +15,7 @@ class Cart
             'image_url' => $product['image_url'],
             'size' => $size,
             'sugar' => $sugar,
+            'option_label' => $optionLabel,
             'toppings' => $toppings,
             'unit_price' => $unitPrice,
             'stock_quantity' => (int)($product['stock_quantity'] ?? 0),

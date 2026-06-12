@@ -27,7 +27,11 @@ API:
 
 - `GET /api/products`
 - `GET /api/products/{id}`
+- `GET /api/categories`
+- `GET /api/categories/{id}`
 - `POST /api/auth/login`
+- `POST /api/categories`, `PUT /api/categories/{id}`, `DELETE /api/categories/{id}` cần header `Authorization: Bearer <token>` của admin.
+- Alias theo PDF: `/api/product` và `/api/category`.
 - `POST /api/products`, `PUT /api/products/{id}`, `DELETE /api/products/{id}` cần header `Authorization: Bearer <token>` của admin.
 
 ## Email xác nhận

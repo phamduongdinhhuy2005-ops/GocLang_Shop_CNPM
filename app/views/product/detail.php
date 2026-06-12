@@ -22,6 +22,15 @@
         <h1><?= e($product['name']) ?></h1>
         <?php $displayPrice = (new ProductModel(Database::pdo()))->salePrice($product); ?>
         <?php $stockQuantity = (int)($product['stock_quantity'] ?? 0); ?>
+        <?php
+            $categoryName = $product['category_name'] ?? '';
+            $categoryKey = function_exists('mb_strtolower') ? mb_strtolower($categoryName, 'UTF-8') : strtolower($categoryName);
+            $isFoodCategory = str_contains($categoryKey, 'bánh') || str_contains($categoryKey, 'món');
+            $optionLabel = $isFoodCategory ? 'Khẩu vị' : 'Lượng đường';
+            $optionChoices = $isFoodCategory
+                ? ['Nguyên bản', 'Ít sốt', 'Thêm sốt']
+                : ['0%', '50%', '100%'];
+        ?>
         <h2 data-product-price><?= money($displayPrice) ?></h2>
         <p class="stock-note <?= $stockQuantity <= 0 ? 'out' : '' ?>">
             <?= $stockQuantity > 0 ? 'Còn ' . $stockQuantity . ' phần trong hôm nay' : 'Món này hiện đã hết hàng' ?>
@@ -30,6 +39,7 @@
         <form method="post" action="<?= is_admin() ? url('product/edit/' . $product['id']) : url('cart/add') ?>" class="panel dense-form purchase-form" data-purchase-form data-base-price="<?= e((string)$displayPrice) ?>">
                 <input type="hidden" name="_csrf" value="<?= csrf_token() ?>">
                 <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
+                <input type="hidden" name="option_label" value="<?= e($optionLabel) ?>">
                 <div class="form-three">
                     <label>Số lượng <input type="number" name="quantity" value="<?= $stockQuantity > 0 ? 1 : 0 ?>" min="<?= $stockQuantity > 0 ? 1 : 0 ?>" max="<?= max(0, $stockQuantity) ?>" <?= $stockQuantity <= 0 ? 'disabled' : '' ?>></label>
                     <label>Size
@@ -39,8 +49,12 @@
                             <option value="L" data-price-adjust="5000">L +5.000đ</option>
                         </select>
                     </label>
-                    <label>Lượng đường
-                        <select name="sugar"><option>0%</option><option>50%</option><option selected>100%</option></select>
+                    <label><?= e($optionLabel) ?>
+                        <select name="sugar">
+                            <?php foreach ($optionChoices as $choice): ?>
+                                <option <?= $choice === ($isFoodCategory ? 'Nguyên bản' : '100%') ? 'selected' : '' ?>><?= e($choice) ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </label>
                 </div>
                 <?php if (!empty($toppings)): ?>

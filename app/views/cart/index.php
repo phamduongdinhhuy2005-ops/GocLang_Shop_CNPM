@@ -45,7 +45,8 @@
                                 <img src="<?= e(image_src($i['image_url'] ?? '')) ?>" alt="<?= e($i['name'] ?? 'Sản phẩm') ?>">
                                 <div>
                                     <h3><?= e($i['name'] ?? 'Sản phẩm') ?></h3>
-                                    <p>Size <?= e($i['size'] ?? 'M') ?>, đường <?= e($i['sugar'] ?? '100%') ?><?= !empty($i['toppings']) ? ', ' . e($i['toppings']) : '' ?></p>
+                                    <?php $optionLabel = $i['option_label'] ?? 'Lượng đường'; ?>
+                                    <p>Size <?= e($i['size'] ?? 'M') ?>, <?= e($optionLabel) ?> <?= e($i['sugar'] ?? '100%') ?><?= !empty($i['toppings']) ? ', ' . e($i['toppings']) : '' ?></p>
                                     <?php if (isset($i['stock_quantity'])): ?><p>Còn <?= (int)$i['stock_quantity'] ?> phần trong kho</p><?php endif; ?>
                                 </div>
                             </div>

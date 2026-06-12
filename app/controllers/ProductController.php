@@ -17,7 +17,7 @@ class ProductController extends Controller
         $category = isset($_GET['category']) ? (int)$_GET['category'] : null;
         $q = trim($_GET['q'] ?? '') ?: null;
         $page = max(1, (int)($_GET['page'] ?? 1));
-        $perPage = 10;
+        $perPage = 8;
         $totalProducts = $this->products->countAll($category, $q);
         $totalPages = max(1, (int)ceil($totalProducts / $perPage));
         $page = min($page, $totalPages);

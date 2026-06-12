@@ -227,6 +227,9 @@ document.querySelectorAll('[data-purchase-form]').forEach(function (form) {
     const sizeSelect = form.querySelector('[name="size"]');
     const sizeOption = sizeSelect?.selectedOptions?.[0];
     const sizeAdjust = Number(sizeOption?.dataset.priceAdjust) || 0;
+    const optionLabel = form.querySelector('[name="option_label"]')?.value || 'Lượng đường';
+    const optionSelect = form.querySelector('[name="sugar"]');
+    const optionText = optionSelect?.value || '100%';
     const toppings = Array.from(form.querySelectorAll('[name="toppings[]"]:checked'));
     const toppingTotal = toppings.reduce(function (sum, item) {
       return sum + (Number(item.dataset.price) || 0);
@@ -237,7 +240,7 @@ document.querySelectorAll('[data-purchase-form]').forEach(function (form) {
     if (totalEl) totalEl.textContent = money(total);
     if (breakdownEl) {
       const toppingText = toppings.length ? toppings.length + ' topping' : 'chưa chọn topping';
-      breakdownEl.textContent = 'Đơn giá ' + money(unitPrice) + ' × ' + quantity + ' | Size ' + (sizeSelect?.value || 'M') + ', ' + toppingText;
+      breakdownEl.textContent = 'Đơn giá ' + money(unitPrice) + ' × ' + quantity + ' | Size ' + (sizeSelect?.value || 'M') + ', ' + optionLabel + ' ' + optionText + ', ' + toppingText;
     }
   };
   form.addEventListener('input', updateTotal);

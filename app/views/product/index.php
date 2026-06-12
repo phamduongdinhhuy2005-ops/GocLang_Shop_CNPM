@@ -29,7 +29,7 @@ $priceModel = new ProductModel(Database::pdo());
             <button class="btn ghost-dark">Lọc</button>
         </form>
 
-        <div class="data-card table-wrap">
+        <div class="data-card table-wrap admin-product-card">
             <table class="admin-product-table">
                 <tr>
                     <th>ID</th>

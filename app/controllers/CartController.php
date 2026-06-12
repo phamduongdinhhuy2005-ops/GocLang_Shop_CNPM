@@ -51,7 +51,8 @@ class CartController extends Controller
         $selectedToppings = (new ToppingModel($this->db))->selectedForCategory((int)$product['category_id'], $_POST['toppings'] ?? []);
         $toppings = implode(', ', array_column($selectedToppings, 'name'));
         $price += array_sum(array_map(static fn($topping) => (float)$topping['price'], $selectedToppings));
-        Cart::add($product, $requestedQuantity, $size, $_POST['sugar'] ?? '100%', $toppings, $price);
+        $optionLabel = trim($_POST['option_label'] ?? '') ?: 'Lượng đường';
+        Cart::add($product, $requestedQuantity, $size, $_POST['sugar'] ?? '100%', $toppings, $price, $optionLabel);
         flash('success', 'Đã thêm vào giỏ hàng.');
         $referer = $_SERVER['HTTP_REFERER'] ?? '';
         $currentHost = $_SERVER['HTTP_HOST'] ?? '';

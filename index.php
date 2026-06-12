@@ -32,6 +32,18 @@ try {
         $controllerName = ucfirst($parts[1] ?? 'products') . 'ApiController';
         $action = $_SERVER['REQUEST_METHOD'];
         $params = array_slice($parts, 2);
+    } elseif (($parts[0] ?? '') === 'product' && ($parts[1] ?? '') === 'api') {
+        $resource = $parts[2] ?? 'products';
+        $resourceMap = [
+            'product' => 'Product',
+            'products' => 'Products',
+            'category' => 'Category',
+            'categories' => 'Categories',
+            'auth' => 'Auth',
+        ];
+        $controllerName = ($resourceMap[$resource] ?? ucfirst($resource)) . 'ApiController';
+        $action = $_SERVER['REQUEST_METHOD'];
+        $params = array_slice($parts, 3);
     } else {
         $controllerName = isset($parts[0]) && $parts[0] !== ''
             ? ucfirst($parts[0]) . 'Controller'
@@ -59,7 +71,7 @@ try {
     call_user_func_array([$controller, $action], $params);
 } catch (Throwable $e) {
     http_response_code(500);
-    if (substr($url, 0, 3) === 'api') {
+    if (substr($url, 0, 3) === 'api' || str_starts_with($url, 'product/api')) {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['error' => 'Lỗi máy chủ', 'detail' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
         exit;

@@ -17,6 +17,13 @@ class BookingModel
         return $st->fetchAll();
     }
 
+    public function deletePendingForUser(int $id, int $userId, string $email): bool
+    {
+        $st = $this->db->prepare("DELETE FROM bookings WHERE id=? AND status='Pending' AND (user_id=? OR email=?)");
+        $st->execute([$id, $userId, $email]);
+        return $st->rowCount() > 0;
+    }
+
     public function all(): array
     {
         return $this->db->query('SELECT b.*, u.full_name AS user_name FROM bookings b LEFT JOIN users u ON u.id=b.user_id ORDER BY b.id DESC')->fetchAll();

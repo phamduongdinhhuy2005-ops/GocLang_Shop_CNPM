@@ -6,7 +6,7 @@
     </div>
     <div class="history-panel table-wrap">
         <table>
-            <tr><th>Ngày</th><th>Giờ</th><th>Số khách</th><th>Trạng thái</th><th>Ghi chú</th></tr>
+            <tr><th>Ngày</th><th>Giờ</th><th>Số khách</th><th>Trạng thái</th><th>Ghi chú</th><th>Thao tác</th></tr>
             <?php foreach ($bookings as $b): ?>
                 <tr>
                     <td><?= e($b['booking_date']) ?></td>
@@ -14,6 +14,16 @@
                     <td><?= e((string)$b['guest_count']) ?></td>
                     <td><span class="status-pill <?= e(status_class($b['status'])) ?>"><?= e(status_label($b['status'])) ?></span></td>
                     <td><?= e($b['special_request'] ?? '') ?></td>
+                    <td>
+                        <?php if ($b['status'] === 'Pending'): ?>
+                            <form class="inline" method="post" action="<?= url('booking/delete/' . $b['id']) ?>" data-confirm="Xóa lịch đặt chỗ đang chờ xác nhận này?">
+                                <input type="hidden" name="_csrf" value="<?= csrf_token() ?>">
+                                <button class="text-action danger">Xóa</button>
+                            </form>
+                        <?php else: ?>
+                            <span class="muted-note">Đã khóa</span>
+                        <?php endif; ?>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </table>

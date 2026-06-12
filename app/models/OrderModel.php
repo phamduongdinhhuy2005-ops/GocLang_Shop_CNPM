@@ -31,7 +31,8 @@ class OrderModel
                 if ($stock->rowCount() === 0) {
                     throw new RuntimeException('Số lượng tồn kho không đủ cho ' . ($item['name'] ?? 'sản phẩm') . '.');
                 }
-                $note = 'Size: ' . $item['size'] . ' | Duong: ' . $item['sugar'] . ($item['toppings'] ? ' | Topping: ' . $item['toppings'] : '');
+                $optionLabel = $item['option_label'] ?? 'Lượng đường';
+                $note = 'Size: ' . $item['size'] . ' | ' . $optionLabel . ': ' . $item['sugar'] . ($item['toppings'] ? ' | Topping: ' . $item['toppings'] : '');
                 $detail->execute([$orderId, $item['product_id'], $quantity, $item['unit_price'], $note]);
             }
             $this->db->commit();
