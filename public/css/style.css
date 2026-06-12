@@ -1918,13 +1918,13 @@ td button.text-action.danger {
 }
 
 .api-page {
-  padding-top: 54px;
+  padding-top: 36px;
 }
 
 .api-page .admin-header {
   align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 18px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
   border-bottom: 1px solid rgba(212, 195, 185, .72);
 }
 
@@ -1934,46 +1934,73 @@ td button.text-action.danger {
 
 .api-control-stack {
   display: grid;
-  grid-template-columns: minmax(300px, .86fr) minmax(360px, 1.14fr);
-  gap: 18px;
+  grid-template-columns: minmax(260px, .72fr) minmax(340px, 1.28fr);
+  gap: 14px;
   align-items: start;
 }
 
 .api-product-card {
   grid-column: 1 / -1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 18px;
+  gap: 14px;
 }
 
-.api-product-card .api-card-head {
-  grid-column: 1 / -1;
+.api-product-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
 }
 
-.api-product-card .api-form-grid.product {
-  grid-column: 1;
+.api-product-toolbar h2 {
+  margin: 6px 0 0;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.22;
 }
 
-.api-product-card .api-table-panel.products,
-.api-product-card .api-pagination {
-  grid-column: 2;
+.api-product-toolbar p {
+  max-width: 680px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.api-product-toolbar code {
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.api-product-toolbar-actions {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  min-width: 292px;
+}
+
+.api-product-workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, .72fr) minmax(460px, 1.28fr);
+  gap: 16px;
+  align-items: start;
 }
 
 .api-product-card .api-table-panel.products {
   align-self: stretch;
-  max-height: 593px;
+  max-height: none;
+  min-height: 100%;
 }
 
 .endpoint-card {
   display: grid;
   align-content: start;
-  gap: 16px;
-  padding: 20px;
+  gap: 14px;
+  padding: 18px;
 }
 
 .endpoint-card h2 {
   margin: 6px 0 0;
   font-family: "Be Vietnam Pro", Arial, sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.22;
 }
 
@@ -2019,7 +2046,7 @@ td button.text-action.danger {
 .api-two-cols,
 .api-button-row {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .api-field-grid,
@@ -2035,16 +2062,41 @@ td button.text-action.danger {
   grid-column: 1 / -1;
 }
 
-.api-form-grid.product {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+.api-form-grid.compact > .btn {
+  grid-column: 1 / -1;
 }
 
-.api-form-grid.product textarea,
-.api-form-grid.product select,
-.api-form-grid.product .api-two-cols,
-.api-form-grid.product .api-button-row {
-  grid-column: 1 / -1;
+.api-form-grid.product {
+  grid-template-columns: 1fr;
+  align-items: start;
+  align-self: start;
+  padding: 14px;
+  border: 1px solid rgba(212, 195, 185, .78);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.api-three-cols,
+.api-image-row,
+.api-product-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.api-three-cols {
+  grid-template-columns: .72fr .58fr 1fr;
+}
+
+.api-image-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.api-product-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.api-form-grid.product textarea {
+  min-height: 78px;
 }
 
 .api-button-row {
@@ -2056,11 +2108,39 @@ td button.text-action.danger {
   width: 100%;
 }
 
+.api-form-note {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(119, 85, 56, .16);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .api-token-box {
   min-height: 94px;
   max-height: 132px;
   font-family: Consolas, "Courier New", monospace;
   font-size: 12px;
+}
+
+.api-token-status {
+  margin: -4px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(119, 85, 56, .16);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.api-token-status.ok {
+  border-color: rgba(23, 100, 58, .28);
+  background: #e6f4ee;
+  color: var(--success);
 }
 
 .api-check {
@@ -2076,7 +2156,7 @@ td button.text-action.danger {
 }
 
 .api-table-panel {
-  max-height: 220px;
+  max-height: 190px;
   overflow: auto;
   border: 1px solid var(--outline);
   border-radius: var(--radius);
@@ -2084,7 +2164,7 @@ td button.text-action.danger {
 }
 
 .api-table-panel.products {
-  max-height: 360px;
+  max-height: none;
 }
 
 .api-mini-table {
@@ -2141,11 +2221,73 @@ td button.text-action.danger {
   font-weight: 800;
 }
 
+.api-product-table {
+  table-layout: fixed;
+}
+
+.api-product-table th:nth-child(1),
+.api-product-table td:nth-child(1) {
+  width: 54px;
+}
+
+.api-product-table th:nth-child(3),
+.api-product-table td:nth-child(3) {
+  width: 116px;
+}
+
+.api-product-table th:nth-child(4),
+.api-product-table td:nth-child(4) {
+  width: 88px;
+}
+
+.api-product-table th:nth-child(5),
+.api-product-table td:nth-child(5) {
+  width: 72px;
+}
+
+.api-product-name-cell {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.api-product-name-cell strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink);
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.api-product-name-cell small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.api-category-chip {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-low);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.api-price-cell {
+  white-space: nowrap;
+  font-weight: 800;
+}
+
 .api-response-card {
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   margin-bottom: 18px;
-  min-height: clamp(430px, 56dvh, 620px);
-  max-height: clamp(430px, 56dvh, 620px);
+  min-height: clamp(700px, 82dvh, 860px);
+  max-height: clamp(700px, 82dvh, 860px);
   overflow: hidden;
 }
 
@@ -2159,18 +2301,106 @@ td button.text-action.danger {
   width: 100%;
 }
 
+.api-url-note {
+  display: grid;
+  gap: 8px;
+  margin: -2px 0 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(119, 85, 56, .18);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.api-url-note strong {
+  color: var(--ink);
+}
+
+.api-url-note div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-url-note code {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.api-url-note p {
+  margin: 0;
+  max-width: none;
+  font-size: 13px;
+}
+
+.api-output-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid rgba(212, 195, 185, .78);
+  border-radius: var(--radius);
+  background: var(--surface-low);
+}
+
+.api-output-meta > div {
+  display: grid;
+  gap: 4px;
+}
+
+.api-output-meta strong {
+  line-height: 1.2;
+}
+
+.api-output-meta small,
+.api-output-tools span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.api-meta-pill {
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #dde9e7;
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.api-output-tools {
+  justify-items: end;
+}
+
+.api-output-tools .btn {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
 .code-panel {
   min-height: 0;
   height: 100%;
   overflow: auto;
   margin: 0;
-  padding: 18px;
+  padding: 22px;
   border-radius: var(--radius);
   background: var(--inverse);
   color: #f8efea;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.68;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -2911,22 +3141,43 @@ td button.text-action.danger {
 
 @media (max-width: 1100px) {
   .api-control-stack,
-  .api-product-card,
+  .api-product-workspace,
   .footer,
   .footer-expanded,
   .footer-info-grid {
     grid-template-columns: 1fr;
   }
 
-  .api-product-card .api-form-grid.product,
-  .api-product-card .api-table-panel.products,
-  .api-product-card .api-pagination {
-    grid-column: 1;
+  .api-product-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-product-toolbar-actions {
+    justify-items: stretch;
+    min-width: 0;
+  }
+
+  .api-product-toolbar-actions > .btn {
+    width: 100%;
   }
 
   .api-response-card {
-    min-height: 480px;
-    max-height: 560px;
+    min-height: 560px;
+    max-height: 640px;
+  }
+
+  .api-output-meta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-output-tools {
+    justify-items: stretch;
+  }
+
+  .api-output-tools .btn {
+    width: 100%;
   }
 
   .footer-copy {
@@ -3067,6 +3318,22 @@ td button.text-action.danger {
     text-align: left;
   }
   table { min-width: 680px; }
+
+  .api-response-card {
+    min-height: 520px;
+    max-height: 600px;
+  }
+
+  .api-three-cols,
+  .api-image-row,
+  .api-product-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .code-panel {
+    font-size: 13px;
+    line-height: 1.6;
+  }
 }
 
 @media (max-width: 760px) {

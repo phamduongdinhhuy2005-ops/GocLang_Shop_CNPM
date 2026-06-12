@@ -39,7 +39,7 @@ final class JwtService
         if (!hash_equals($this->sign("$h.$p"), $s)) {
             return null;
         }
-        $payload = json_decode(base64_decode(strtr($p, '-_', '+/')), true);
+        $payload = json_decode($this->b64decode($p), true);
         if (!$payload || ($payload['exp'] ?? 0) < time()) {
             return null;
         }
@@ -55,5 +55,9 @@ final class JwtService
     {
         return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
     }
-}
 
+    private function b64decode(string $data): string
+    {
+        return base64_decode(strtr($data, '-_', '+/') . str_repeat('=', (4 - strlen($data) % 4) % 4)) ?: '';
+    }
+}

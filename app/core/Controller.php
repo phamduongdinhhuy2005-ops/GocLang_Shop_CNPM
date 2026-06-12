@@ -56,4 +56,38 @@ abstract class Controller
         $json = json_decode($raw ?: '[]', true);
         return is_array($json) ? $json : [];
     }
+
+    protected function bearerToken(): ?string
+    {
+        $auth = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+        if (!$auth && function_exists('apache_request_headers')) {
+            $headers = apache_request_headers();
+            $auth = $headers['Authorization'] ?? $headers['authorization'] ?? '';
+        }
+
+        return str_starts_with($auth, 'Bearer ') ? trim(substr($auth, 7)) : null;
+    }
+
+    protected function jwtPayload(): ?array
+    {
+        return (new JwtService())->verify($this->bearerToken());
+    }
+
+    protected function requireJwt(): array
+    {
+        $payload = $this->jwtPayload();
+        if (!$payload) {
+            $this->json(['message' => 'JWT không hợp lệ hoặc đã hết hạn.'], 401);
+        }
+        return $payload;
+    }
+
+    protected function requireJwtAdmin(): array
+    {
+        $payload = $this->requireJwt();
+        if (($payload['role'] ?? '') !== 'admin') {
+            $this->json(['message' => 'JWT không có quyền Admin.'], 403);
+        }
+        return $payload;
+    }
 }

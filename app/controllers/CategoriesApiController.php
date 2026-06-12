@@ -60,17 +60,4 @@ class CategoriesApiController extends Controller
         return $name;
     }
 
-    private function requireJwtAdmin(): void
-    {
-        $auth = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-        if (!$auth && function_exists('apache_request_headers')) {
-            $headers = apache_request_headers();
-            $auth = $headers['Authorization'] ?? $headers['authorization'] ?? '';
-        }
-        $token = substr($auth, 0, 7) === 'Bearer ' ? substr($auth, 7) : null;
-        $payload = (new JwtService())->verify($token);
-        if (!$payload || ($payload['role'] ?? '') !== 'admin') {
-            $this->json(['message' => 'JWT không hợp lệ hoặc không có quyền Admin.'], 401);
-        }
-    }
 }

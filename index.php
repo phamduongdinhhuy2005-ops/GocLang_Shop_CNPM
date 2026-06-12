@@ -26,6 +26,7 @@ spl_autoload_register(function (string $class): void {
 $url = $_GET['url'] ?? '';
 $url = trim(filter_var($url, FILTER_SANITIZE_URL), '/');
 $parts = $url === '' ? [] : explode('/', $url);
+$isApiRequest = ($parts[0] ?? '') === 'api' || (($parts[0] ?? '') === 'product' && ($parts[1] ?? '') === 'api');
 
 try {
     if (($parts[0] ?? '') === 'api') {
@@ -59,19 +60,29 @@ try {
 
     if (!class_exists($controllerName)) {
         http_response_code(404);
+        if ($isApiRequest) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['message' => 'API controller not found.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         exit("Không tìm thấy controller: " . e($controllerName));
     }
 
     $controller = new $controllerName();
     if (!method_exists($controller, $action)) {
-        http_response_code(404);
+        http_response_code($isApiRequest ? 405 : 404);
+        if ($isApiRequest) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['message' => 'Method Not Allowed'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         exit("Không tìm thấy action: " . e($action));
     }
 
     call_user_func_array([$controller, $action], $params);
 } catch (Throwable $e) {
     http_response_code(500);
-    if (substr($url, 0, 3) === 'api' || str_starts_with($url, 'product/api')) {
+    if ($isApiRequest) {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['error' => 'Lỗi máy chủ', 'detail' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
         exit;
