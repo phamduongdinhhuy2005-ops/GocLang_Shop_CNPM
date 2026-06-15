@@ -13,10 +13,11 @@ Dự án PHP thuần dùng Laragon + MySQL, đúng format bài 1-6 trong PDF:
 
 1. Copy thư mục `GocLang_Shop` vào `C:\laragon\www\GocLang_Shop` nếu chưa nằm trong web root.
 2. Start All trong Laragon.
-3. Mở `http://localhost/GocLang_Shop/install.php` để tạo database và seed dữ liệu mẫu.
-4. Nếu muốn làm thủ công, import `database/schema.sql` bằng phpMyAdmin/HeidiSQL.
-5. Kiểm tra cấu hình MySQL tại `app/config/database.php`.
-6. Truy cập `http://localhost/GocLang_Shop/`.
+3. Chạy `composer install` để cài `firebase/php-jwt` cho Bài 6.
+4. Mở `http://localhost/GocLang_Shop/install.php` để tạo database và seed dữ liệu mẫu.
+5. Nếu muốn làm thủ công, import `database/schema.sql` bằng phpMyAdmin/HeidiSQL.
+6. Kiểm tra cấu hình MySQL tại `app/config/database.php`.
+7. Truy cập `http://localhost/GocLang_Shop/`.
 
 Tài khoản mặc định:
 
@@ -29,9 +30,10 @@ API:
 - `GET /api/products/{id}`
 - `GET /api/categories`
 - `GET /api/categories/{id}`
-- `POST /api/auth/login`
+- `POST /api/auth` hoặc `POST /product/api/auth`
 - `POST /api/categories`, `PUT /api/categories/{id}`, `DELETE /api/categories/{id}` cần header `Authorization: Bearer <token>` của admin.
 - Alias theo PDF: `/api/product` và `/api/category`.
+- Alias trong demo: `/product/api/products`, `/product/api/categories`, `/product/api/product`, `/product/api/category`.
 - `POST /api/products`, `PUT /api/products/{id}`, `DELETE /api/products/{id}` cần header `Authorization: Bearer <token>` của admin.
 
 ## Email xác nhận

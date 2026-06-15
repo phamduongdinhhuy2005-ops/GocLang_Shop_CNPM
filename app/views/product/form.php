@@ -1,19 +1,14 @@
-<?php $active = 'products'; ?>
-<section class="page admin-shell">
-    <?php require __DIR__ . '/../admin/_nav.php'; ?>
-    <div class="admin-content">
-        <div class="admin-header">
-            <div>
-                <p class="eyebrow">Biên tập menu</p>
-                <h1><?= e($title) ?></h1>
-                <p>Mỗi sản phẩm cần 2 ảnh chính và 1 ảnh phụ để gallery hiển thị đầy đủ ở trang chi tiết.</p>
-            </div>
-            <a class="btn ghost-dark" href="<?= url('product') ?>">Quay lại danh sách</a>
-        </div>
+<div class="admin-header">
+    <div>
+        <h1><?= e($title) ?></h1>
+        <p>Mỗi sản phẩm cần 2 ảnh chính và 1 ảnh phụ để gallery hiển thị đầy đủ ở trang chi tiết.</p>
+    </div>
+    <a class="btn ghost-dark" href="<?= url('product') ?>">Quay lại danh sách</a>
+</div>
 
-        <?php foreach ($errors as $err): ?><div class="flash error"><?= e($err) ?></div><?php endforeach; ?>
+<?php foreach ($errors as $err): ?><div class="flash error"><?= e($err) ?></div><?php endforeach; ?>
 
-        <form method="post" action="<?= url($action) ?>" class="form admin-form-grid" enctype="multipart/form-data">
+<form method="post" action="<?= url($action) ?>" class="form admin-form-grid" enctype="multipart/form-data">
             <input type="hidden" name="_csrf" value="<?= csrf_token() ?>">
 
             <div class="form-card">
@@ -88,5 +83,3 @@
                 <a class="btn ghost-dark" href="<?= url('product') ?>">Hủy</a>
             </div>
         </form>
-    </div>
-</section>

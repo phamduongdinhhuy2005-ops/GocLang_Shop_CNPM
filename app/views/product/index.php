@@ -1,36 +1,37 @@
-<?php
-$active = 'products';
-$priceModel = new ProductModel(Database::pdo());
-?>
-<section class="page admin-shell admin-compact">
-    <?php require __DIR__ . '/../admin/_nav.php'; ?>
-    <div class="admin-content">
-        <div class="admin-header">
-            <div>
-                <p class="eyebrow">Kho sản phẩm</p>
-                <h1>Quản lý sản phẩm</h1>
-                <p><?= (int)$totalProducts ?> sản phẩm, hiển thị <?= (int)$perPage ?> dòng mỗi trang để thao tác nhanh hơn.</p>
-            </div>
-            <div class="toolbar-actions">
-                <a class="btn ghost-dark" href="<?= url('product/apiDemo') ?>">Demo API</a>
-                <a class="btn primary" href="<?= url('product/add') ?>">Thêm sản phẩm</a>
-            </div>
+<?php $priceModel = new ProductModel(Database::pdo()); ?>
+<div class="admin-header">
+    <div>
+        <h1>Quản lý sản phẩm</h1>
+        <p><?= (int)$totalProducts ?> sản phẩm, hiển thị <?= (int)$perPage ?> dòng mỗi trang.</p>
+    </div>
+    <div class="toolbar-actions">
+        <a class="btn ghost-dark" href="<?= url('product/apiDemo') ?>">Demo API</a>
+        <a class="btn primary" href="<?= url('product/add') ?>">Thêm sản phẩm</a>
+    </div>
+</div>
+
+<form class="toolbar compact-filters" method="get">
+    <?php if (isset($_GET['url'])): ?><input type="hidden" name="url" value="<?= e($_GET['url']) ?>"><?php endif; ?>
+    <input type="search" name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="Tìm theo tên sản phẩm">
+    <select name="category" aria-label="Lọc danh mục">
+        <option value="">Tất cả danh mục</option>
+        <?php foreach ($categories as $c): ?>
+            <option value="<?= $c['id'] ?>" <?= (($_GET['category'] ?? '') == $c['id']) ? 'selected' : '' ?>><?= e($c['name']) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button class="btn ghost-dark">Lọc</button>
+</form>
+
+<div class="data-card table-wrap admin-product-card">
+    <?php if (!$products): ?>
+        <div class="admin-empty">
+            <strong>Chưa có sản phẩm</strong>
+            <p>Thêm món đầu tiên vào thực đơn Góc Lặng.</p>
+            <a class="btn primary" href="<?= url('product/add') ?>">Thêm sản phẩm</a>
         </div>
-
-        <form class="toolbar compact-filters" method="get">
-            <?php if (isset($_GET['url'])): ?><input type="hidden" name="url" value="<?= e($_GET['url']) ?>"><?php endif; ?>
-            <input type="search" name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="Tìm theo tên sản phẩm">
-            <select name="category" aria-label="Lọc danh mục">
-                <option value="">Tất cả danh mục</option>
-                <?php foreach ($categories as $c): ?>
-                    <option value="<?= $c['id'] ?>" <?= (($_GET['category'] ?? '') == $c['id']) ? 'selected' : '' ?>><?= e($c['name']) ?></option>
-                <?php endforeach; ?>
-            </select>
-            <button class="btn ghost-dark">Lọc</button>
-        </form>
-
-        <div class="data-card table-wrap admin-product-card">
-            <table class="admin-product-table">
+    <?php else: ?>
+        <table class="admin-product-table">
+            <thead>
                 <tr>
                     <th>ID</th>
                     <th>Ảnh</th>
@@ -41,6 +42,8 @@ $priceModel = new ProductModel(Database::pdo());
                     <th>Khuyến mãi</th>
                     <th>Thao tác</th>
                 </tr>
+            </thead>
+            <tbody>
                 <?php foreach ($products as $p): ?>
                     <?php
                     $isSale = !empty($p['is_on_sale']) && (float)($p['discount_percent'] ?? 0) > 0;
@@ -84,21 +87,21 @@ $priceModel = new ProductModel(Database::pdo());
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            </table>
-        </div>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>
 
-        <?php if ($totalPages > 1): ?>
-            <nav class="pagination admin-pagination" aria-label="Phân trang quản lý sản phẩm">
-                <a class="<?= $page <= 1 ? 'disabled' : '' ?>" href="<?= $page <= 1 ? '#' : e(page_url($page - 1)) ?>">Trước</a>
-                <?php foreach (pagination_range($page, $totalPages) as $i): ?>
-                    <?php if ($i === '...'): ?>
-                        <span class="pagination-ellipsis">...</span>
-                    <?php else: ?>
-                        <a class="<?= $i === $page ? 'active' : '' ?>" href="<?= e(page_url($i)) ?>"><?= $i ?></a>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-                <a class="<?= $page >= $totalPages ? 'disabled' : '' ?>" href="<?= $page >= $totalPages ? '#' : e(page_url($page + 1)) ?>">Sau</a>
-            </nav>
-        <?php endif; ?>
-    </div>
-</section>
+<?php if ($totalPages > 1): ?>
+    <nav class="pagination admin-pagination" aria-label="Phân trang quản lý sản phẩm">
+        <a class="<?= $page <= 1 ? 'disabled' : '' ?>" href="<?= $page <= 1 ? '#' : e(page_url($page - 1)) ?>">Trước</a>
+        <?php foreach (pagination_range($page, $totalPages) as $i): ?>
+            <?php if ($i === '...'): ?>
+                <span class="pagination-ellipsis">…</span>
+            <?php else: ?>
+                <a class="<?= $i === $page ? 'active' : '' ?>" href="<?= e(page_url($i)) ?>"><?= $i ?></a>
+            <?php endif; ?>
+        <?php endforeach; ?>
+        <a class="<?= $page >= $totalPages ? 'disabled' : '' ?>" href="<?= $page >= $totalPages ? '#' : e(page_url($page + 1)) ?>">Sau</a>
+    </nav>
+<?php endif; ?>

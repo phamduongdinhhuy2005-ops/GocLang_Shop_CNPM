@@ -1,5 +1,5 @@
 <?php $active = $active ?? ''; ?>
-<aside class="admin-sidebar">
+<aside class="admin-sidebar" id="admin-sidebar">
     <a class="admin-brand" href="<?= url('admin') ?>">
         <span>Góc Lặng</span>
         <small>Admin Studio</small>

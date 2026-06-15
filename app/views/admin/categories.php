@@ -1,14 +1,9 @@
-<?php $active = 'categories'; ?>
-<section class="page admin-shell">
-    <?php require __DIR__ . '/_nav.php'; ?>
-    <div class="admin-content">
-        <div class="admin-header">
-            <div>
-                <p class="eyebrow">Cấu trúc menu</p>
-                <h1>Danh mục & topping</h1>
-                <p>Tạo nhóm sản phẩm và cấu hình topping riêng cho từng danh mục. Hiển thị <?= (int)$perPage ?> danh mục mỗi trang để thao tác topping thoáng hơn.</p>
-            </div>
-        </div>
+<div class="admin-header">
+    <div>
+        <h1>Danh mục & topping</h1>
+        <p>Tạo nhóm sản phẩm và cấu hình topping riêng cho từng danh mục. Hiển thị <?= (int)$perPage ?> danh mục mỗi trang.</p>
+    </div>
+</div>
 
         <div class="form-card category-create-card">
             <form method="post" class="form compact-form">
@@ -100,5 +95,4 @@
                 <a class="<?= $page >= $totalPages ? 'disabled' : '' ?>" href="<?= $page >= $totalPages ? '#' : e(page_url($page + 1)) ?>">Sau</a>
             </nav>
         <?php endif; ?>
-    </div>
-</section>
+

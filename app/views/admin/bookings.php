@@ -1,17 +1,22 @@
-<?php $active = 'bookings'; ?>
-<section class="page admin-shell">
-    <?php require __DIR__ . '/_nav.php'; ?>
-    <div class="admin-content">
-        <div class="admin-header">
-            <div>
-                <p class="eyebrow">Không gian quán</p>
-                <h1>Quản lý đặt chỗ</h1>
-                <p>Xác nhận lịch hẹn, số khách và trạng thái giữ bàn cho từng khách hàng.</p>
-            </div>
+<div class="admin-header">
+    <div>
+        <h1>Quản lý đặt chỗ</h1>
+        <p>Xác nhận lịch hẹn, số khách và trạng thái giữ bàn cho từng khách hàng.</p>
+    </div>
+</div>
+
+<div class="data-card table-wrap">
+    <?php if (!$bookings): ?>
+        <div class="admin-empty">
+            <strong>Chưa có lịch đặt chỗ</strong>
+            <p>Khách đặt bàn qua trang Đặt chỗ sẽ hiển thị tại đây.</p>
         </div>
-        <div class="data-card table-wrap">
-            <table>
+    <?php else: ?>
+        <table>
+            <thead>
                 <tr><th>Khách</th><th>Ngày giờ</th><th>Số khách</th><th>Trạng thái</th><th>Cập nhật</th></tr>
+            </thead>
+            <tbody>
                 <?php foreach ($bookings as $b): ?>
                     <tr>
                         <td><?= e($b['full_name']) ?><br><small><?= e($b['phone']) ?></small></td>
@@ -27,7 +32,7 @@
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            </table>
-        </div>
-    </div>
-</section>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>

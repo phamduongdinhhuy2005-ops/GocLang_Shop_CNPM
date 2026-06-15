@@ -23,7 +23,7 @@ class ProductController extends Controller
         $page = min($page, $totalPages);
         $products = $this->products->paginated($category, $q, $perPage, ($page - 1) * $perPage);
         $categories = $this->categories->all();
-        $this->view('product/index', compact('products', 'categories', 'page', 'perPage', 'totalProducts', 'totalPages') + ['title' => 'Quản lý sản phẩm']);
+        $this->adminView('product/index', compact('products', 'categories', 'page', 'perPage', 'totalProducts', 'totalPages') + ['title' => 'Quản lý sản phẩm', 'active' => 'products', 'adminShellClass' => 'admin-compact']);
     }
 
     public function detail(int $id): void
@@ -47,7 +47,7 @@ class ProductController extends Controller
             $data = $this->validated();
             if (!empty($data['errors'])) {
                 $categories = $this->categories->all();
-                $this->view('product/form', ['product' => $_POST, 'categories' => $categories, 'errors' => $data['errors'], 'action' => 'product/add', 'title' => 'Thêm sản phẩm']);
+                $this->adminView('product/form', ['product' => $_POST, 'categories' => $categories, 'errors' => $data['errors'], 'action' => 'product/add', 'title' => 'Thêm sản phẩm', 'active' => 'products']);
                 return;
             }
             $this->products->create($data);
@@ -55,7 +55,7 @@ class ProductController extends Controller
             redirect('product');
         }
         $categories = $this->categories->all();
-        $this->view('product/form', ['product' => [], 'categories' => $categories, 'errors' => [], 'action' => 'product/add', 'title' => 'Thêm sản phẩm']);
+        $this->adminView('product/form', ['product' => [], 'categories' => $categories, 'errors' => [], 'action' => 'product/add', 'title' => 'Thêm sản phẩm', 'active' => 'products']);
     }
 
     public function edit(int $id): void
@@ -70,7 +70,7 @@ class ProductController extends Controller
             $data = $this->validated();
             if (!empty($data['errors'])) {
                 $categories = $this->categories->all();
-                $this->view('product/form', ['product' => array_merge($product, $_POST), 'categories' => $categories, 'errors' => $data['errors'], 'action' => "product/edit/$id", 'title' => 'Sửa sản phẩm']);
+                $this->adminView('product/form', ['product' => array_merge($product, $_POST), 'categories' => $categories, 'errors' => $data['errors'], 'action' => "product/edit/$id", 'title' => 'Sửa sản phẩm', 'active' => 'products']);
                 return;
             }
             $this->products->update($id, $data);
@@ -78,7 +78,7 @@ class ProductController extends Controller
             redirect('product');
         }
         $categories = $this->categories->all();
-        $this->view('product/form', ['product' => $product, 'categories' => $categories, 'errors' => [], 'action' => "product/edit/$id", 'title' => 'Sửa sản phẩm']);
+        $this->adminView('product/form', ['product' => $product, 'categories' => $categories, 'errors' => [], 'action' => "product/edit/$id", 'title' => 'Sửa sản phẩm', 'active' => 'products']);
     }
 
     public function delete(int $id): void
@@ -96,7 +96,7 @@ class ProductController extends Controller
     public function apiDemo(): void
     {
         $this->requireAdmin();
-        $this->view('product/api_demo', ['title' => 'Demo RESTful API']);
+        $this->adminView('product/api_demo', ['title' => 'Demo RESTful API', 'active' => 'api', 'adminShellClass' => 'api-page']);
     }
 
     private function validated(): array

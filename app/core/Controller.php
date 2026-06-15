@@ -25,6 +25,11 @@ abstract class Controller
         }
     }
 
+    protected function adminView(string $view, array $data = []): void
+    {
+        $this->view($view, $data, 'layouts/admin');
+    }
+
     protected function requireLogin(): void
     {
         if (!current_user()) {

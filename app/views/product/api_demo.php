@@ -1,15 +1,10 @@
-<?php $active = 'api'; ?>
-<section class="page admin-shell api-page">
-    <?php require __DIR__ . '/../admin/_nav.php'; ?>
-    <div class="admin-content">
-        <div class="admin-header">
-            <div>
-                <p class="eyebrow">Bài 5 RESTful API</p>
-                <h1>Quản lý dữ liệu qua API</h1>
-                <p>Phản hồi API được ưu tiên hiển thị ở đầu trang; các form bên dưới dùng để kiểm thử thêm, sửa, xóa dữ liệu.</p>
-            </div>
-            <a class="btn ghost-dark" href="<?= url('product') ?>">Về sản phẩm</a>
-        </div>
+<div class="admin-header">
+    <div>
+        <h1>Quản lý dữ liệu qua API</h1>
+        <p>Phản hồi API hiển thị ở đầu trang; các form bên dưới dùng để kiểm thử thêm, sửa, xóa dữ liệu.</p>
+    </div>
+    <a class="btn ghost-dark" href="<?= url('product') ?>">Về sản phẩm</a>
+</div>
 
         <section class="endpoint-card api-response-card">
             <div class="api-response-head">
@@ -156,9 +151,9 @@
                 </div>
             </section>
         </div>
-    </div>
-</section>
 
+<?php $jqueryVersion = is_file(__DIR__ . '/../../../public/js/jquery-3.7.1.min.js') ? filemtime(__DIR__ . '/../../../public/js/jquery-3.7.1.min.js') : time(); ?>
+<script src="<?= url('public/js/jquery-3.7.1.min.js') ?>?v=<?= $jqueryVersion ?>"></script>
 <script>
 const API = {
     auth: '<?= url('product/api/auth') ?>',
@@ -194,31 +189,39 @@ async function requestApi(url, options = {}) {
     const { silent = false, ...fetchOptions } = options;
     const startedAt = performance.now();
     const method = fetchOptions.method || 'GET';
-    const res = await fetch(url, {
-        ...fetchOptions,
-        headers: {
-            Accept: 'application/json',
-            ...(fetchOptions.body ? { 'Content-Type': 'application/json' } : {}),
-            ...authHeaders(),
-            ...(fetchOptions.headers || {})
-        }
+    const response = await new Promise((resolve) => {
+        $.ajax({
+            url,
+            method,
+            data: fetchOptions.body || undefined,
+            contentType: fetchOptions.body ? 'application/json; charset=utf-8' : undefined,
+            dataType: 'text',
+            headers: {
+                Accept: 'application/json',
+                ...authHeaders(),
+                ...(fetchOptions.headers || {})
+            }
+        }).done((text, _statusText, jqXHR) => {
+            resolve({ status: jqXHR.status, text });
+        }).fail((jqXHR) => {
+            resolve({ status: jqXHR.status || 0, text: jqXHR.responseText || '' });
+        });
     });
-    const text = await res.text();
     let data;
     try {
-        data = text ? JSON.parse(text) : null;
+        data = response.text ? JSON.parse(response.text) : null;
     } catch (error) {
-        data = text;
+        data = response.text;
     }
     if (!silent) {
-        showOutput({ status: res.status, data }, {
+        showOutput({ status: response.status, data }, {
             method,
             url,
-            status: res.status,
+            status: response.status,
             duration: Math.round(performance.now() - startedAt)
         });
     }
-    if (!res.ok) {
+    if (response.status < 200 || response.status >= 300) {
         throw new Error((data && data.message) || 'Request thất bại');
     }
     return data;
@@ -484,10 +487,12 @@ function escapeHtml(value) {
     }[char]));
 }
 
-categoryForm.addEventListener('submit', saveCategory);
-productForm.addEventListener('submit', saveProduct);
-token.value = localStorage.getItem(TOKEN_KEY) || '';
-updateTokenStatus(token.value ? 'Đã nạp JWT đã lưu trong trình duyệt.' : 'Chưa có JWT trong phiên trình duyệt.', Boolean(token.value));
-setDefaultImages();
-loadCategories().then(() => loadProducts()).catch(error => apiOut.textContent = error.message);
+$(function () {
+    $('#categoryForm').on('submit', saveCategory);
+    $('#productForm').on('submit', saveProduct);
+    token.value = localStorage.getItem(TOKEN_KEY) || '';
+    updateTokenStatus(token.value ? 'Đã nạp JWT đã lưu trong trình duyệt.' : 'Chưa có JWT trong phiên trình duyệt.', Boolean(token.value));
+    setDefaultImages();
+    loadCategories().then(() => loadProducts()).catch(error => apiOut.textContent = error.message);
+});
 </script>

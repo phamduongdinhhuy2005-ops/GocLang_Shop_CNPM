@@ -1349,7 +1349,6 @@ th {
 }
 
 .inline { display: inline; }
-.admin-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
 .stats { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .stats strong { display: block; color: var(--primary); font-family: "Playfair Display", serif; font-size: 44px; line-height: 1; }
 
@@ -3562,4 +3561,223 @@ td button.text-action.danger {
   border: 1px solid rgba(119, 85, 56, .24);
   background: var(--surface-low);
   color: var(--primary);
+}
+
+/* Admin app shell */
+.admin-app {
+  --admin-topbar-h: 64px;
+  background: var(--surface-low);
+}
+
+.admin-workspace {
+  width: min(1440px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 20px 0 40px;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--admin-topbar-h);
+  padding: 0 clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--outline);
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(12px);
+}
+
+.admin-nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.admin-nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.admin-app.admin-nav-open .admin-nav-toggle span:first-child { transform: translateY(7px) rotate(45deg); }
+.admin-app.admin-nav-open .admin-nav-toggle span:nth-child(2) { opacity: 0; }
+.admin-app.admin-nav-open .admin-nav-toggle span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+.admin-topbar-brand {
+  display: grid;
+  color: var(--primary);
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.admin-topbar-brand small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.admin-topbar-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.admin-topbar-link:hover { color: var(--primary); }
+
+.admin-topbar-user {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.admin-logout-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.admin-app .page.admin-shell {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.admin-app .admin-sidebar {
+  top: calc(var(--admin-topbar-h) + 20px);
+  max-height: calc(100dvh - var(--admin-topbar-h) - 40px);
+  overflow-y: auto;
+}
+
+.admin-app .admin-header h1 {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.admin-app .metric-card strong {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.metric-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.metric-card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(44, 54, 57, .12);
+}
+
+.admin-empty {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.admin-empty strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.admin-empty p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.admin-app .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-app .table-wrap table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.admin-app .table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--outline);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.admin-app .table-wrap tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(212, 195, 185, .45);
+  vertical-align: middle;
+}
+
+.admin-app.admin-nav-open {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .admin-nav-toggle { display: inline-flex; }
+  .admin-app .admin-shell { grid-template-columns: 1fr; }
+  .admin-app .admin-sidebar {
+    position: fixed;
+    top: var(--admin-topbar-h);
+    bottom: 0;
+    left: 0;
+    width: min(280px, 86vw);
+    max-height: none;
+    z-index: 120;
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+    border-radius: 0;
+    border-top: 0;
+    border-bottom: 0;
+    border-left: 0;
+  }
+  .admin-app.admin-nav-open .admin-sidebar { transform: translateX(0); }
+  .admin-app.admin-nav-open::after {
+    content: "";
+    position: fixed;
+    inset: var(--admin-topbar-h) 0 0 0;
+    z-index: 115;
+    background: rgba(31, 27, 24, .42);
+  }
+  .admin-app .admin-sidebar nav { grid-template-columns: 1fr; }
+  .admin-topbar-user { display: none; }
 }

@@ -12,6 +12,27 @@ if (menuToggle && topbar) {
   });
 }
 
+const adminNavToggle = document.querySelector('.admin-nav-toggle');
+if (adminNavToggle && document.body.classList.contains('admin-app')) {
+  adminNavToggle.addEventListener('click', function () {
+    const isOpen = document.body.classList.toggle('admin-nav-open');
+    adminNavToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.querySelectorAll('.admin-side-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.body.classList.remove('admin-nav-open');
+      adminNavToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('click', function (event) {
+    if (!document.body.classList.contains('admin-nav-open')) return;
+    const sidebar = document.getElementById('admin-sidebar');
+    if (!sidebar || sidebar.contains(event.target) || adminNavToggle.contains(event.target)) return;
+    document.body.classList.remove('admin-nav-open');
+    adminNavToggle.setAttribute('aria-expanded', 'false');
+  });
+}
+
 function dismissFlash(el) {
   if (!el || el.classList.contains('is-hiding')) return;
   el.classList.add('is-hiding');

@@ -37,7 +37,7 @@ class AdminController extends Controller
         }
         unset($bar);
 
-        $this->view('admin/index', compact('stats', 'chartData') + ['title' => 'Bảng điều khiển Admin']);
+        $this->adminView('admin/index', compact('stats', 'chartData') + ['title' => 'Bảng điều khiển', 'active' => 'dashboard']);
     }
 
     public function orders(): void
@@ -56,7 +56,7 @@ class AdminController extends Controller
         $totalPages = max(1, (int)ceil($totalOrders / $perPage));
         $page = min($page, $totalPages);
         $orders = $model->paginatedFiltered($filters, $perPage, ($page - 1) * $perPage);
-        $this->view('admin/orders', compact('orders', 'filters', 'page', 'perPage', 'totalOrders', 'totalPages') + ['title' => 'Quản lý đơn hàng']);
+        $this->adminView('admin/orders', compact('orders', 'filters', 'page', 'perPage', 'totalOrders', 'totalPages') + ['title' => 'Quản lý đơn hàng', 'active' => 'orders']);
     }
 
     public function orderDetail(int $id): void
@@ -67,7 +67,7 @@ class AdminController extends Controller
             http_response_code(404);
             exit('Không tìm thấy đơn hàng.');
         }
-        $this->view('admin/order_detail', compact('order') + ['title' => 'Chi tiết đơn hàng']);
+        $this->adminView('admin/order_detail', compact('order') + ['title' => 'Chi tiết đơn hàng', 'active' => 'orders']);
     }
 
     public function updateOrder(int $id): void
@@ -86,7 +86,7 @@ class AdminController extends Controller
     {
         $this->requireAdmin();
         $bookings = (new BookingModel($this->db))->all();
-        $this->view('admin/bookings', compact('bookings') + ['title' => 'Quản lý đặt chỗ']);
+        $this->adminView('admin/bookings', compact('bookings') + ['title' => 'Quản lý đặt chỗ', 'active' => 'bookings']);
     }
 
     public function updateBooking(int $id): void
@@ -101,7 +101,7 @@ class AdminController extends Controller
     {
         $this->requireAdmin();
         $users = (new UserModel($this->db))->all();
-        $this->view('admin/users', compact('users') + ['title' => 'Người dùng']);
+        $this->adminView('admin/users', compact('users') + ['title' => 'Người dùng', 'active' => 'users']);
     }
 
     public function categories(): void
@@ -166,7 +166,7 @@ class AdminController extends Controller
         $page = min($page, $totalPages);
         $categories = array_slice($allCategories, ($page - 1) * $perPage, $perPage);
         $toppingsByCategory = $toppingModel->groupedByCategory();
-        $this->view('admin/categories', compact('categories', 'toppingsByCategory', 'page', 'perPage', 'totalCategories', 'totalPages') + ['title' => 'Danh mục']);
+        $this->adminView('admin/categories', compact('categories', 'toppingsByCategory', 'page', 'perPage', 'totalCategories', 'totalPages') + ['title' => 'Danh mục & topping', 'active' => 'categories']);
     }
 
     private function isAjax(): bool
